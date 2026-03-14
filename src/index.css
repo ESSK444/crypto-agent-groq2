@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Base palette */
+  --bg:          #080a0e;
+  --bg2:         #0c0f14;
+  --panel:       #0f1318;
+  --panel2:      #131820;
+  --card:        #161c24;
+  --card-hover:  #1c2430;
+
+  /* Borders */
+  --b1:          #1a2030;
+  --b2:          #222d3d;
+  --b3:          #2a3850;
+
+  /* Text */
+  --t1:          #e8edf5;
+  --t2:          #8898aa;
+  --t3:          #4a5a6a;
+  --t4:          #2e3d4e;
+
+  /* Accents */
+  --cyan:        #00d4ff;
+  --cyan-dim:    rgba(0,212,255,0.12);
+  --cyan-glow:   rgba(0,212,255,0.06);
+  --gold:        #f59e0b;
+  --gold-dim:    rgba(245,158,11,0.12);
+  --blue:        #3b82f6;
+  --blue-dim:    rgba(59,130,246,0.12);
+  --violet:      #8b5cf6;
+  --violet-dim:  rgba(139,92,246,0.10);
+
+  /* Semantic */
+  --green:       #10d98c;
+  --green-dim:   rgba(16,217,140,0.10);
+  --red:         #f43f5e;
+  --red-dim:     rgba(244,63,94,0.10);
+  --yellow:      #fbbf24;
+
+  /* Typography */
+  --sans:  'Outfit', sans-serif;
+  --mono:  'JetBrains Mono', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--b3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--t3); }
+
+/* ── Keyframes ────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes barGrow {
+  from { width: 0; }
+  to   { width: var(--target-w); }
+}
+
+/* ── Utilities ───────────────────────────────────────────────── */
+.fadeUp  { animation: fadeUp  0.35s ease both; }
+.fadeIn  { animation: fadeIn  0.25s ease both; }
+
+.mono { font-family: var(--mono); }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--card-hover) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+}
